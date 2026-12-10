@@ -5,43 +5,24 @@
 class Cswap < Formula
   desc "Multi-account manager for Claude Code (Go rewrite of claude-swap)"
   homepage "https://github.com/blairham/go-claude-swap"
-  version "0.6.0"
+  url "https://github.com/blairham/go-claude-swap/releases/download/v0.7.0/cswap-0.7.0.tar.gz"
+  sha256 "e40172a079896ecf4c88352b4bd10d76bffca2f577a1c44530f6c6dd219ba5c1"
+  version "0.7.0"
   license "Apache-2.0"
 
-  on_macos do
-    if Hardware::CPU.intel?
-      url "https://github.com/blairham/go-claude-swap/releases/download/v0.6.0/cswap_Darwin_x86_64.tar.gz"
-      sha256 "9d1a13ab457d90fceee57bf6bf8c31b9dbd82d70004a9e0bcd5bd49177f880ff"
-
-      define_method(:install) do
-        bin.install "cswap"
-      end
-    end
-    if Hardware::CPU.arm?
-      url "https://github.com/blairham/go-claude-swap/releases/download/v0.6.0/cswap_Darwin_arm64.tar.gz"
-      sha256 "917cecbab8acd3003e811a51cd915070d9b88a159c05850b892571c0643edd39"
-
-      define_method(:install) do
-        bin.install "cswap"
-      end
-    end
+  bottle do
+    root_url "https://github.com/blairham/go-claude-swap/releases/download/v0.7.0"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "81d83e891d1e2faf5ab8e476cdca3c834f0381c6c24a214d62ad235f8391c4c1"
+    sha256 cellar: :any_skip_relocation, monterey: "5200ff7b51b46589d8643de4ee32f494ed3c484902b380f600e09737ab63049d"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "9b6c93eb89f3351bb8e57bc0a89f8fac7d84db77cf47ecbab826976c97c141a3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "85e2d2584889416d4c2ae5570fcd5345881836a94f6c47ac4482ea4ffb4c1999"
   end
 
-  on_linux do
-    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/blairham/go-claude-swap/releases/download/v0.6.0/cswap_Linux_x86_64.tar.gz"
-      sha256 "96bba98f9417c5b3bccfb5fee8cfd3333d3b227b350f98133ec653bd86f77cda"
-      define_method(:install) do
-        bin.install "cswap"
-      end
-    end
-    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/blairham/go-claude-swap/releases/download/v0.6.0/cswap_Linux_arm64.tar.gz"
-      sha256 "e6eef570e8dff39f89432f576e9eb17b6a992406413d7e83b0e05ea31061ca3d"
-      define_method(:install) do
-        bin.install "cswap"
-      end
-    end
+  depends_on "go" => :build
+
+  def install
+    ENV["CGO_ENABLED"] = "0"
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/blairham/go-claude-swap/internal/cmd.Version=0.7.0 -X main.commit=f93a989c3d54fe93b929d3e4167bcfdd7d0546bb -X main.date=2026-12-10T16:52:26Z", output: bin/"cswap"), "./cmd/cswap"
   end
 
   service do
