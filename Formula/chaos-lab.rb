@@ -5,27 +5,27 @@
 class ChaosLab < Formula
   desc "Run chaos scenarios against environments that providers stand up"
   homepage "https://github.com/blairham/chaos-lab"
-  url "https://github.com/blairham/chaos-lab/releases/download/v0.0.0/chaos-lab-0.0.0.tar.gz"
-  sha256 "f4fc6fa3ff15852a32348ea25e6ddc35e55193a7847b2d9dfad7dc59f85d0bd3"
+  url "https://github.com/blairham/chaos-lab/releases/download/v0.0.1/chaos-lab-0.0.1.tar.gz"
+  sha256 "4f1b7f6ef5724bfd27736f5ba372e9d52adb5cbb2721ae7fbafb540ed3449e79"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/blairham/chaos-lab/releases/download/v0.0.0"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "c646fc4aa2fa9d0a57654765db0fa51233f3d01651d6128e89c3cfb2cd0eafa1"
-    sha256 cellar: :any_skip_relocation, monterey:       "b7d544581396d2d95e0a73d1dd9aab91dfffe64d51ddb2ce9c2eee3a97601b5f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "4fce3b0e5746689589f5a110862a5d2de9784645911e9dac663b34355223a628"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "58ffd86f928351289bfda9366c2f1157447360032a2279b5d4c034837f82e0e4"
+    root_url "https://github.com/blairham/chaos-lab/releases/download/v0.0.1"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "d679484653976afe06055af6de319316eebab0b2e44c6e5aaf5c2f1762a6c64d"
+    sha256 cellar: :any_skip_relocation, monterey:       "eadfd7c278252db304bd2ee6a2dd0ea9d3e30419bd58ea002aeabd41cb79b34a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "af4f632751d4bd1849d2bb3ce7b82ba8aa38a8f3ac4ca6261c3083d3590d6fc4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "478c346448adddef2d4f57941a18a4b230b6817a51166882e149f46d22cf47d1"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X github.com/blairham/chaos-lab/command.Version=0.0.0"
+    ldflags = "-X github.com/blairham/chaos-lab/command.Version=0.0.1"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/chaos-lab"
     end
     with_env(CGO_ENABLED: "0") do
-      system "go", "build", *std_go_args(output: bin/"exec-scenario"), "./cmd/exec-scenario"
+      system "go", "build", *std_go_args(output: bin/"chaos-lab-exec-scenario"), "./cmd/chaos-lab-exec-scenario"
     end
   end
 
