@@ -5,22 +5,22 @@
 class KindEks < Formula
   desc "A kind cluster shaped like EKS, with local stand-ins for RDS, S3, Pod Identity and load balancers"
   homepage "https://github.com/blairham/kind-eks"
-  url "https://github.com/blairham/kind-eks/releases/download/v0.0.1/kind-eks-0.0.1.tar.gz"
-  sha256 "a4c83abdea2d3c96882090ed7305dcecbceb9ead2348f94beb2f896883b8c43a"
+  url "https://github.com/blairham/kind-eks/releases/download/v0.1.0/kind-eks-0.1.0.tar.gz"
+  sha256 "b28a284bfe96a96917ef432f5978eee927c54f0235170e1379391f85bdfeb102"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/blairham/kind-eks/releases/download/v0.0.1"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "d82154c3673367f6db331c2894aa65c7de1c34205dfc1018b174420d6cc6c4d6"
-    sha256 cellar: :any_skip_relocation, monterey:       "980255fa0acd254bf0a4d425adbe4c71415ba7bc64ef1583a349600c436096d3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "536985f8e01aae6ac32bd2da45acaa51c2ea321b5cef7decc6557e7825cb288f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "5239f35aa360cb186f21793f39da50ca9b4fb1d8456d7f9ea788c56fa703d4cf"
+    root_url "https://github.com/blairham/kind-eks/releases/download/v0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "d75c93d5136c2f43c3822457d00fd035cbdb2d7266dac5f6ce4a43bf13910034"
+    sha256 cellar: :any_skip_relocation, monterey:       "35cdb588e90f590fbb820393670a4e8f7d4258ccd3b7d95a8a7a470911450db6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "3dbe945ff0e590ebe704d59045b16b7d82d172f2f4c4580d00c581dd2fa3c949"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "f47eebe8e8455e052141ab6f8a50e81d614fe5b91fc886001eb39d978b11cefb"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X github.com/blairham/kind-eks/command.Version=0.0.1"
+    ldflags = "-X github.com/blairham/kind-eks/command.Version=0.1.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/kind-eks"
     end
