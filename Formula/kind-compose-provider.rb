@@ -5,22 +5,22 @@
 class KindComposeProvider < Formula
   desc "chaos-lab provider that runs chaos scenarios against kind-compose environments"
   homepage "https://github.com/blairham/kind-compose-provider"
-  url "https://github.com/blairham/kind-compose-provider/releases/download/v0.1.0/kind-compose-provider-0.1.0.tar.gz"
-  sha256 "9e6598c42683fffeed570d9a8479bb506bd92f0bb859e4e2ea284a7a36892eb8"
+  url "https://github.com/blairham/kind-compose-provider/releases/download/v0.2.0/kind-compose-provider-0.2.0.tar.gz"
+  sha256 "8be9209f94ec955f212f30aedb5856a69de5de225a37e3f74dbc32a4dba1cf18"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/blairham/kind-compose-provider/releases/download/v0.1.0"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "127dad3a465f8d7ef228b1d1bb52272a3f8c97bbffdf2a49d8fbc8a1a5400154"
-    sha256 cellar: :any_skip_relocation, monterey:       "a5efd88359e1f47f3f07d1354f0776a50248e3922759c38da78544b0d1a67c22"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "4b38fa6eca9920ad3fae3290fa0a37010a5c2069ba75cbf2f57058925b7633ee"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "fae38ad3066bfdc56ef0b163e9afe0a4acbbed14be1a869fc037756f99cc545b"
+    root_url "https://ghcr.io/v2/blairham/kind-compose-provider"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "0e20b22ce08dc44e82e79a952cc4cdbf4e58723ef8a9d8f797b8e21fa46b40a3"
+    sha256 cellar: :any_skip_relocation, monterey:       "fc26a7d8218313434f8f50f173d3aacf3837aa1f8262b7d2bb635dcb1fb49567"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "4aece4f56e2ef7a1692292c739efa55b368b049ffc3175380a3de8e61c25e898"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "8f7585e1ff593fe28db573717457f00b3a2426df993940298eac80d7646877e6"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X github.com/blairham/kind-compose-provider/command.Version=0.1.0"
+    ldflags = "-X github.com/blairham/kind-compose-provider/command.Version=0.2.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/kind-compose-provider"
     end
