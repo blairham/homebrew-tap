@@ -5,22 +5,22 @@
 class ChaosLab < Formula
   desc "Run chaos scenarios against environments that providers stand up"
   homepage "https://github.com/blairham/chaos-lab"
-  url "https://github.com/blairham/chaos-lab/releases/download/v0.2.1/chaos-lab-0.2.1.tar.gz"
-  sha256 "4b7a076962bc80730fc5173b466745b7a0fac4e6f7fa4614e9dd12f96ba70613"
+  url "https://github.com/blairham/chaos-lab/releases/download/v0.3.0/chaos-lab-0.3.0.tar.gz"
+  sha256 "308271054c374fef14813da76a39a10bb024875be9660807f98a4bbd00c7a41e"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/blairham/chaos-lab"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "6810de010c91abb2642b6f49a22d262d2549545114b9e8878d6cfb7482b92d0f"
-    sha256 cellar: :any_skip_relocation, monterey:       "9d5b370ea2b8d3d1900ac1bb2111c63d53703a09f102841d3d79b7b9ecbddba0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "994941e96918531247b24fa657088a0cf8912b52c7203363f60db81356463d03"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "d050594a105a10ebe68f40006de27144f9272c2af8d3af31cc1f136b919f2b1d"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "b65db68e9cbbdffefd87f3bb4ef8dd31ac65fb42fbea44d1b0707f7b9dc6019d"
+    sha256 cellar: :any_skip_relocation, monterey:       "a726e6d8a3e6305d424825663c33765d212a1d61ebc84645b2c62ae03503d744"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "f41224f23dbc39bc7611041cf70fecad0de62f4cfecc813ec455a906a25a9f9c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "8215116d1b53a8801aa1274c1ebf61f7c51da358531c04834bd66dfb07a246c0"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X github.com/blairham/chaos-lab/command.Version=0.2.1"
+    ldflags = "-X github.com/blairham/chaos-lab/command.Version=0.3.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/chaos-lab"
     end
