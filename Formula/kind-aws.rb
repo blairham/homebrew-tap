@@ -5,22 +5,22 @@
 class KindAws < Formula
   desc "A kind cluster shaped like EKS, with local stand-ins for RDS, S3, Pod Identity and load balancers"
   homepage "https://github.com/blairham/kind-aws"
-  url "https://github.com/blairham/kind-aws/releases/download/v0.4.0/kind-aws-0.4.0.tar.gz"
-  sha256 "596fd8faf727887d473d16a5d23ed4e0bce75d70d26a58c5d0fd1083608c6d86"
+  url "https://github.com/blairham/kind-aws/releases/download/v0.5.0/kind-aws-0.5.0.tar.gz"
+  sha256 "98d2405fa0daca07b9c69cab81bc4ce840f8942111fed0058171601051f874d2"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/blairham/kind-aws"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "f24ecd90c7a2d1d784f11cf92ecb7abbae569d5ea36d743a39f7c4020aa992d7"
-    sha256 cellar: :any_skip_relocation, monterey:       "42143ecd9d64f7e7ba27461c33a4c46e4d8eeb09a396aa3f2271dc82e324d45f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "aa45587c3070c89cbae533b9672d3ee6fbf42fb171a8bab441aebeeb1e63f4e6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "ae420a71d17323d6da007ed9962f6ae663c1bbf71edf25f5a95d9c969e668061"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "d43fa2b06c0f2eb73da8e98136427258ff12cc251a7e06707d50a1192f30a92f"
+    sha256 cellar: :any_skip_relocation, monterey:       "d4a478e9aab965a9e49c44289d7cb2db5c1c3dbac4b4d6b20082db40efb6af22"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "d509cc4c7571257a5e621724268bfe9f078ffb0d961a4bf4489e4011bd836b3b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "afbf9eaa0e4b4cae544e4f6bff3c70ecf73ec92bf5668b186f434fe3a745ee0f"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X github.com/blairham/kind-aws/command.Version=0.4.0"
+    ldflags = "-X github.com/blairham/kind-aws/command.Version=0.5.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/kind-aws"
     end
