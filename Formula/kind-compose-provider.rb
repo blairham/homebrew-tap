@@ -5,22 +5,22 @@
 class KindComposeProvider < Formula
   desc "chaos-lab provider that runs chaos scenarios against kind-compose environments"
   homepage "https://github.com/blairham/kind-compose-provider"
-  url "https://github.com/blairham/kind-compose-provider/releases/download/v0.6.0/kind-compose-provider-0.6.0.tar.gz"
-  sha256 "9005f9639d270aba65f0d026099e86a72050a0926e463e6290acd67e06d646f7"
+  url "https://github.com/blairham/kind-compose-provider/releases/download/v0.7.0/kind-compose-provider-0.7.0.tar.gz"
+  sha256 "bf1e2da64f5f0898da5a027b295bf3a81abfd8d90ee634af5215f7ff1b86b440"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/blairham/kind-compose-provider"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "66206b2949dd8f19d42c766e77811e7a22215437963eec4edcf027fa74bd4474"
-    sha256 cellar: :any_skip_relocation, monterey:       "2fa35d6c0465810784fc3ef16552cac0e198a35766822f5b3d7e499f67a754d2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "a31957d7eedca9a55e1e48ea75113947b88eaebcc12aeac937fd0d29729c639c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "499f3095b45b9a4bf9a4b6ee9cad3bd5d5acab38e3d6dbdb5e12745fcd2efac9"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "1a8746e6b360566f1d912b7b7c1e2c313ac4a11744cf391b2be5c15b7ff40fc6"
+    sha256 cellar: :any_skip_relocation, monterey:       "23b0ffc42265929575b0e0bacbac58e1355e27598495764a3de3916a6d193856"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "6d05945ce379b4c7ce8c255393b5327e294ba1906a6085877551f9116a81627d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "71ab3c0dd1b80ea913fcb9c0ad2996fe1d8c5352d608bf427547fa212e45dad6"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X github.com/blairham/kind-compose-provider/command.Version=0.6.0"
+    ldflags = "-X github.com/blairham/kind-compose-provider/command.Version=0.7.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/kind-compose-provider"
     end
