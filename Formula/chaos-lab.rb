@@ -5,27 +5,27 @@
 class ChaosLab < Formula
   desc "Run chaos scenarios against environments that providers stand up"
   homepage "https://github.com/blairham/chaos-lab"
-  url "https://github.com/blairham/chaos-lab/releases/download/v0.7.0/chaos-lab-0.7.0.tar.gz"
-  sha256 "187686044515c024657f8a309c4442b4666c1e4ae3d1ba557aaf4f4c03b49564"
+  url "https://github.com/blairham/chaos-lab/releases/download/v0.8.0/chaos-lab-0.8.0.tar.gz"
+  sha256 "067fef3efa5afc4bd324b44a18fdad90e85eda7ccb75607e617216e26d9daec9"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/blairham/chaos-lab"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "263845e40ad6f445e64bc4a54d98c78527bf7b189bde885f3d09382051d235ef"
-    sha256 cellar: :any_skip_relocation, monterey:       "9c996201ce79a2b4a30e808e6d772d57c69f75c789f1b55d0bfde74fd00c0923"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "47fe50084939143491fe6c968aac6831994107da373730088a0ac78aea7f5f01"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "c03035f0a3871628a9881fab31edf530f1ad6d710b8f4d0ce9a4f3088db20b9e"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "0240756aaab5439c887e4fe135921b7647452f801c74a50e67acce04e11ec5d9"
+    sha256 cellar: :any_skip_relocation, monterey:       "470794ffa4f7cbdf91636b98554335d86f5561b5bf31533c7ab98762c7fea482"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "0203df692ab82a47193d7e7e67b88efefce5741ab6d3a94c89a696446da9491a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "86d618ea5aebcc44b5f707d649c66558a040945f881a025b631d87e9c94e9ce0"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X github.com/blairham/chaos-lab/command.Version=0.7.0"
-    with_env(CGO_ENABLED: "0") do
-      system "go", "build", *std_go_args(ldflags:), "./cmd/chaos-lab"
-    end
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(output: bin/"chaos-lab-exec-scenario"), "./cmd/chaos-lab-exec-scenario"
+    end
+    ldflags = "-X github.com/blairham/chaos-lab/command.Version=0.8.0"
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:), "./cmd/chaos-lab"
     end
   end
 
