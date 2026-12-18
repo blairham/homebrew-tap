@@ -5,27 +5,27 @@
 class ChaosLab < Formula
   desc "Run chaos scenarios against environments that providers stand up"
   homepage "https://github.com/blairham/chaos-lab"
-  url "https://github.com/blairham/chaos-lab/releases/download/v0.8.0/chaos-lab-0.8.0.tar.gz"
-  sha256 "067fef3efa5afc4bd324b44a18fdad90e85eda7ccb75607e617216e26d9daec9"
+  url "https://github.com/blairham/chaos-lab/releases/download/v0.9.0/chaos-lab-0.9.0.tar.gz"
+  sha256 "80a04f15d435d4bdcaf0cc829e39dbf5fbea06f9f4bc27c3713eb41a50f15887"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/blairham/chaos-lab"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "0240756aaab5439c887e4fe135921b7647452f801c74a50e67acce04e11ec5d9"
-    sha256 cellar: :any_skip_relocation, monterey:       "470794ffa4f7cbdf91636b98554335d86f5561b5bf31533c7ab98762c7fea482"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "0203df692ab82a47193d7e7e67b88efefce5741ab6d3a94c89a696446da9491a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "86d618ea5aebcc44b5f707d649c66558a040945f881a025b631d87e9c94e9ce0"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "27b5432b8a9313fa8c738b8bcd9f7311647a433fa36b4a76d63554f997eae02e"
+    sha256 cellar: :any_skip_relocation, monterey:       "a6857ee899251ba71fd9a60c16c60b40e2e07d242230910143b459bb4e6935e8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "44d11b12b13683ed0c1013c268c5f89808357c556058a2e2d882c9afc9ce5ff2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "d0cace20033a2980fbeaaf2f04cbf46b7a3462fdaafd0f5e83e178a0ccfc3e72"
   end
 
   depends_on "go" => :build
 
   def install
-    with_env(CGO_ENABLED: "0") do
-      system "go", "build", *std_go_args(output: bin/"chaos-lab-exec-scenario"), "./cmd/chaos-lab-exec-scenario"
-    end
-    ldflags = "-X github.com/blairham/chaos-lab/command.Version=0.8.0"
+    ldflags = "-X github.com/blairham/chaos-lab/command.Version=0.9.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/chaos-lab"
+    end
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(output: bin/"chaos-lab-exec-scenario"), "./cmd/chaos-lab-exec-scenario"
     end
   end
 
