@@ -5,22 +5,22 @@
 class K3sProvider < Formula
   desc "chaos-lab provider that runs chaos scenarios against a k3s cluster in one container"
   homepage "https://github.com/blairham/k3s-provider"
-  url "https://github.com/blairham/k3s-provider/releases/download/v0.0.0/k3s-provider-0.0.0.tar.gz"
-  sha256 "4e783d007f31478f9ede9ca4fde8204d095458fea9268f5e18253d34a2289f52"
+  url "https://github.com/blairham/k3s-provider/releases/download/v0.1.0/k3s-provider-0.1.0.tar.gz"
+  sha256 "1af898b6cb13ac9ce4f5144080d29bdecebb6c20ecb21f96aa6ce884af7aa58f"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/blairham/k3s-provider"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "35e4610b5cc780afcce0777d1b0dffe613ad398019fae390b258052d802990e3"
-    sha256 cellar: :any_skip_relocation, monterey:       "846546cddd0f909375a2df0759f79a689ac78f2c906127db24de8c82cb4e29e2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "3b7185cc17522e34c20f31ca08bde2b6b7be131b0f0521a451c575ed495f6bbe"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "dd72ec5676f5edb5957ef17c4119b86eb6ccce5c439c9fbe5f95e93ffb358d18"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "c9aeaa251724cf3a0cab081180a87d612af26e6bbf27a8791bf4710095ef94d1"
+    sha256 cellar: :any_skip_relocation, monterey:       "8e8b93d9389e6bb2f5976f365a631c3380be6babf01ed2dd3b4d471ca5ed1425"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "dd4bcca0e8e19a465c3b3c571259be1b503483841bc9f569acc7f68f1d24a2d0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "2f636c1efe930bdcd9c853d94858f58ee27422d1bec9d18d21014eb4a5a3a686"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X github.com/blairham/k3s-provider/command.Version=0.0.0"
+    ldflags = "-X github.com/blairham/k3s-provider/command.Version=0.1.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/k3s-provider"
     end
