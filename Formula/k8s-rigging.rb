@@ -5,22 +5,22 @@
 class K8sRigging < Formula
   desc "Run a multi-service development environment on Kubernetes from one stack file"
   homepage "https://github.com/blairham/k8s-rigging"
-  url "https://github.com/blairham/k8s-rigging/releases/download/v0.0.1/k8s-rigging-0.0.1.tar.gz"
-  sha256 "e6dbb5d2dd93620c04d9836fd37661cfe5622909581fb2f3d8e99866932e65a3"
+  url "https://github.com/blairham/k8s-rigging/releases/download/v0.1.0/k8s-rigging-0.1.0.tar.gz"
+  sha256 "4d14887cce8df9ed3716a427b46a66a5b55bb3f38488232dbf93ae76f766b978"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/blairham/k8s-rigging"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "438d5e24e46c931e8412776c5afdda43f8e799812ceab2708873d906dc6635cc"
-    sha256 cellar: :any_skip_relocation, monterey:       "a1142ffcc8664eb501fec71e02b5d1d3fa717f0f5fbcd4987d1479b81d71c3db"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "678eba8b401925630abfb38f7e161d7def771f6d577ac1a535166d584826a176"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "a359afbf3839bd3308a1069dfb34aaba35cea34d1b78a7271f4c75d6e2c9301a"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "3c8d4ad7862bb89f2204d59302a7f64f17419d39a1fdfce1f941f74530c33b90"
+    sha256 cellar: :any_skip_relocation, monterey:       "f7da457a0a43a54b6aaed0474c76931eba4cd5abb3ee762844b62bbbafedaf38"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "55baaa1194a1c7af31877fbc65b9e86e6e05a505d2921e0b16e62c8e6ae8fef1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "f68e8ff7376a54f2f0c652f0c5846d89f509cb8fba47ab94989adf9b83a562ae"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X main.version=0.0.1"
+    ldflags = "-X main.version=0.1.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/k8s-rigging"
     end
