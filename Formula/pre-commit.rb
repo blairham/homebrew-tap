@@ -5,49 +5,28 @@
 class PreCommit < Formula
   desc "A fast Go reimplementation of pre-commit"
   homepage "https://github.com/blairham/go-pre-commit"
-  version "4.7.2"
+  url "https://github.com/blairham/go-pre-commit/releases/download/v4.7.3/pre-commit-4.7.3.tar.gz"
+  sha256 "25c2f91b7e63267ec04764bf3c3e17f7c69571d86d0f890da989ac97909f259c"
   license "Apache-2.0"
 
-  on_macos do
-    if Hardware::CPU.intel?
-      url "https://github.com/blairham/go-pre-commit/releases/download/v4.7.2/pre-commit_Darwin_x86_64.tar.gz"
-      sha256 "d361a989824368484a866fd8b03dc1815eead7d2d59f9116daa10f00a1a51562"
-
-      define_method(:install) do
-        bin.install "pre-commit"
-      end
-    end
-    if Hardware::CPU.arm?
-      url "https://github.com/blairham/go-pre-commit/releases/download/v4.7.2/pre-commit_Darwin_arm64.tar.gz"
-      sha256 "756c0f80e00481a14debb6021b8e4e8c3ec7b58aa455545f2b699f160cb890af"
-
-      define_method(:install) do
-        bin.install "pre-commit"
-      end
-    end
+  bottle do
+    root_url "https://ghcr.io/v2/blairham/go-pre-commit"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "1d9c3d72d6d44e362b9aef6312acda172e32934bf2e79c2074900eafb950701e"
+    sha256 cellar: :any_skip_relocation, monterey:       "665161c9b20945efa72439681fa0796605881351dd5bc092b2d01086a4fe882c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "4613a8ba98a22ef4e8b8d7d2fcc50abf8985d7f6d5547c48825ec73d625d8e4d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "afa4289cbfb7836f77578d3dc9aa7672d32f31cb461aa5657e954d98980e4b27"
   end
 
-  on_linux do
-    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/blairham/go-pre-commit/releases/download/v4.7.2/pre-commit_Linux_x86_64.tar.gz"
-      sha256 "094fb45c651def2f46b5fd114fa3009b2ac704a7caa12d40f08fdd346177b735"
-      define_method(:install) do
-        bin.install "pre-commit"
-      end
-    end
-    if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/blairham/go-pre-commit/releases/download/v4.7.2/pre-commit_Linux_armv6.tar.gz"
-      sha256 "3d6b3fe5f225e2d6e20e2c5ec8f770615f03e6d12b013d2672dc763305ec5743"
-      define_method(:install) do
-        bin.install "pre-commit"
-      end
-    end
-    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/blairham/go-pre-commit/releases/download/v4.7.2/pre-commit_Linux_arm64.tar.gz"
-      sha256 "b7d5cb460993a7a86ec109192d3dcbd42159ddf07d457b7cdfc428d4f6bf21d2"
-      define_method(:install) do
-        bin.install "pre-commit"
-      end
+  depends_on "go" => :build
+
+  def install
+    ldflags = [
+      "-X github.com/blairham/go-pre-commit/v4/internal/config.Version=4.7.3",
+      "-X main.commit=dc20de8f7c41e371f41ad9c63bdeb8664f4d40f1",
+      "-X main.date=2026-12-24T21:25:15Z",
+    ]
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:), "."
     end
   end
 
