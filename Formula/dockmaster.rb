@@ -5,24 +5,29 @@
 class Dockmaster < Formula
   desc "k9s-style terminal UI for Docker"
   homepage "https://github.com/blairham/dockmaster"
-  url "https://github.com/blairham/dockmaster/releases/download/v0.2.1/dockmaster-0.2.1.tar.gz"
-  sha256 "792912e4134ad3bdf4e630e74f81bb56ff38a24ff89fa92e8539564db720f7dc"
-  version "0.2.1"
+  url "https://github.com/blairham/dockmaster/releases/download/v0.3.0/dockmaster-0.3.0.tar.gz"
+  sha256 "3a4ce6a701e94de6382d818fb5d594aa1b63ceea2b1d32069cbf4b70a38bfb9b"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/blairham/dockmaster/releases/download/v0.2.1"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "af2784c0b0dc4229153cdad9e5afbaa690ed2dd685dbc005f889792ec9aac0c9"
-    sha256 cellar: :any_skip_relocation, monterey: "bff171a0e867cad99da98375b66a1379328d3ad4efc03685151e096e31f7d077"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "3b25b5eb28fddbf60165a1fd4ffe328fd548e050d856032221884b0d76867b02"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "a5d8b670869a903bc4f42902cadb4b45c723fae5a3d98c61bdad09a953a56c88"
+    root_url "https://ghcr.io/v2/blairham/dockmaster"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "35ece22efaac90cc8ccbac2f9fa362880c7664ba30319bb3981fe9771a7c1b4f"
+    sha256 cellar: :any_skip_relocation, monterey:       "6e284633fe4310a73d03499a27003a1f60b4ea0bcd00192c4b19efd4db47be5c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "74d34375720a44d03eb46d167e5cfa6fbdc2bdaf62450693630adca7bcf6f045"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "4a719258752582da402e82a8dc7d865ab1c1fe2e4bff7ca32db3268b256b8af7"
   end
 
   depends_on "go" => :build
 
   def install
-    ENV["CGO_ENABLED"] = "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/blairham/dockmaster/internal/version.Version=0.2.1 -X github.com/blairham/dockmaster/internal/version.Commit=26b5e9b -X github.com/blairham/dockmaster/internal/version.Date=2026-11-23T16:28:45Z", output: bin/"dockmaster"), "."
+    ldflags = [
+      "-X github.com/blairham/dockmaster/internal/version.Version=0.3.0",
+      "-X github.com/blairham/dockmaster/internal/version.Commit=dd38fd9",
+      "-X github.com/blairham/dockmaster/internal/version.Date=2026-12-24T20:08:44Z",
+    ]
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:), "."
+    end
     bin.install_symlink "dockmaster" => "dm"
   end
 
