@@ -5,17 +5,16 @@
 class Sh < Formula
   desc "A shell parser, interpreter and formatter in Go, with bash, zsh, ksh, dash and ash dialects"
   homepage "https://github.com/blairham/sh"
-  url "https://github.com/blairham/sh/releases/download/v0.0.42/sh-0.0.42.tar.gz"
-  sha256 "3c6e6a0518f32244f9c56f9ea3790ee9453859cafb9025542f2c950567874ffc"
-  version "0.0.42"
+  url "https://github.com/blairham/sh/releases/download/v0.0.43/sh-0.0.43.tar.gz"
+  sha256 "22f8f3da1eb258702b0300f53b342a7fd3b0b935356dc0d31a401bebf248aeed"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/blairham/sh/releases/download/v0.0.42"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "f40f28b716164c08e121b74ae08476969f068637382073723b6e827c679b21ad"
-    sha256 cellar: :any_skip_relocation, monterey: "a37a0977b0ac18e339e0d787c724cb22302965d9e319f6d3a6e198c87c7e948f"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "1a58f6d2dea7c44364cc09da60d22b3c0db025514704f98ebd22ab6cb1df8980"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "68e34b19bd3fa11ee8fe0f7769465431553372623d2ed6b47d5f987d47329239"
+    root_url "https://ghcr.io/v2/blairham/sh"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "5ef4cfb10129a181b75276f3e34e741a100be44e31bf3d0db5aea558bb81974c"
+    sha256 cellar: :any_skip_relocation, monterey:       "f7b78a93c549157dd3bd972588d22786ceedb883da6f9944a1b1af08489e72a6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "8ab9daf86e2d12779ee56e4e607da961d741289e0acf4616680f0e894f1d6617"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "346cf14d88a02b1b8b123589bf1d1e7d8c94f8d5064421290f72fccb6a933b89"
   end
 
   depends_on "go" => :build
@@ -23,20 +22,34 @@ class Sh < Formula
   conflicts_with "shfmt"
 
   def install
-    ENV["CGO_ENABLED"] = "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=0.0.42", output: libexec/"sh"), "./cmd/sh"
-    ENV["CGO_ENABLED"] = "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=0.0.42", output: libexec/"zsh"), "./cmd/zsh"
-    ENV["CGO_ENABLED"] = "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=0.0.42", output: libexec/"ksh"), "./cmd/ksh"
-    ENV["CGO_ENABLED"] = "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=0.0.42", output: libexec/"dash"), "./cmd/dash"
-    ENV["CGO_ENABLED"] = "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=0.0.42", output: libexec/"ash"), "./cmd/ash"
-    ENV["CGO_ENABLED"] = "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=0.0.42", output: libexec/"bash"), "./cmd/bash"
-    ENV["CGO_ENABLED"] = "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=0.0.42", output: bin/"shfmt"), "./cmd/shfmt"
+    ldflags = "-X main.version=0.0.43"
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:, output: libexec/"sh"), "./cmd/sh"
+    end
+    ldflags = "-X main.version=0.0.43"
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:, output: libexec/"zsh"), "./cmd/zsh"
+    end
+    ldflags = "-X main.version=0.0.43"
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:, output: libexec/"ksh"), "./cmd/ksh"
+    end
+    ldflags = "-X main.version=0.0.43"
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:, output: libexec/"dash"), "./cmd/dash"
+    end
+    ldflags = "-X main.version=0.0.43"
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:, output: libexec/"bash"), "./cmd/bash"
+    end
+    ldflags = "-X main.version=0.0.43"
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:, output: libexec/"ash"), "./cmd/ash"
+    end
+    ldflags = "-X main.version=0.0.43"
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:, output: bin/"shfmt"), "./cmd/shfmt"
+    end
     (prefix/"share/sh").install "share/sh/functions" => "functions"
   end
 
