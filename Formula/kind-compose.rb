@@ -5,22 +5,22 @@
 class KindCompose < Formula
   desc "Run docker-compose projects on Kubernetes (kind)"
   homepage "https://github.com/blairham/kind-compose"
-  url "https://github.com/blairham/kind-compose/releases/download/v0.15.0/kind-compose-0.15.0.tar.gz"
-  sha256 "eeed76b6e341bb85dcdda348fa15624463b9f7847163d61126e5ffced6d973f9"
+  url "https://github.com/blairham/kind-compose/releases/download/v0.16.0/kind-compose-0.16.0.tar.gz"
+  sha256 "0f363b814d466d5c6c0bf94bf9700fd7bb0e25abef6eba71fe56fb5b3c32b3d5"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/blairham/kind-compose"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "7a4437cdfe16bc8a1cb13539e4be25a77626b673bb7ec00b07b3e19589864bc8"
-    sha256 cellar: :any_skip_relocation, monterey:       "fe76300e23c16aa2d28762e9a835edd25cbe12cefcdd124ea697484d4bac8ea5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "339c1cfcc03b227c3153b8e90ca1dbcef75b165dcb32c943b66292d7c6795500"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "3f43e1a52bc5d7cf27ea3fdc95511cb6053121692e81de115e1e0db1bdc1d292"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "23d70fd879a3972802792beaced182b6e71df82c7cc36fe70ba439c9e5d21cd8"
+    sha256 cellar: :any_skip_relocation, monterey:       "850b450765a8016712571fac37897ebc0bf57049d43a61df4198544f38969e9e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "084e9673077c88eb815f6f38bfd1a46ff8733962f8c1663c45ea4dd609eb64ec"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "518d6bf74f105008dd074cfb262899ecf4e1663fd2d299bd01e6196b2b211d4e"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-X github.com/blairham/kind-compose/command.Version=0.15.0"
+    ldflags = "-X github.com/blairham/kind-compose/command.Version=0.16.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "./cmd/kind-compose"
     end
