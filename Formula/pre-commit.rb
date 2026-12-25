@@ -5,25 +5,25 @@
 class PreCommit < Formula
   desc "A fast Go reimplementation of pre-commit"
   homepage "https://github.com/blairham/go-pre-commit"
-  url "https://github.com/blairham/go-pre-commit/releases/download/v4.7.3/pre-commit-4.7.3.tar.gz"
-  sha256 "25c2f91b7e63267ec04764bf3c3e17f7c69571d86d0f890da989ac97909f259c"
+  url "https://github.com/blairham/go-pre-commit/releases/download/v4.7.4/pre-commit-4.7.4.tar.gz"
+  sha256 "4a82bf69ec981693be245ba8226b9e1f6252ec0ff7e58dc983dd7289fc93bfad"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/blairham/go-pre-commit"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "1d9c3d72d6d44e362b9aef6312acda172e32934bf2e79c2074900eafb950701e"
-    sha256 cellar: :any_skip_relocation, monterey:       "665161c9b20945efa72439681fa0796605881351dd5bc092b2d01086a4fe882c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "4613a8ba98a22ef4e8b8d7d2fcc50abf8985d7f6d5547c48825ec73d625d8e4d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "afa4289cbfb7836f77578d3dc9aa7672d32f31cb461aa5657e954d98980e4b27"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "007118e47a7ddfba81547e26cc43d4262a9fc7ffce8381bdb384811ea4303946"
+    sha256 cellar: :any_skip_relocation, monterey:       "a77c84632ecd566a3ef20271dd7da41a374ef09b81366a6b29be52830969a525"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "3343881178dd43c030fe1eaad180da06c9bf1ebec1a7610ace0e3310f84c6426"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "8d176f85354ca68ceb28ce77e100228bd9347e085de45ec3c3ea9adb89eba5f7"
   end
 
   depends_on "go" => :build
 
   def install
     ldflags = [
-      "-X github.com/blairham/go-pre-commit/v4/internal/config.Version=4.7.3",
-      "-X main.commit=dc20de8f7c41e371f41ad9c63bdeb8664f4d40f1",
-      "-X main.date=2026-12-24T21:25:15Z",
+      "-X github.com/blairham/go-pre-commit/v4/internal/config.Version=4.7.4",
+      "-X main.commit=74bd3fe61b9f5c2a4d10aa62ee2581340f43d776",
+      "-X main.date=2026-12-25T14:27:42Z",
     ]
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:), "."
