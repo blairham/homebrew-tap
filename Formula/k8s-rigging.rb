@@ -17,6 +17,8 @@ class K8sRigging < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:   "e49f41bea1167e59e055b1abbe42d5a89431ea7f82d9abe29c23d7cbd70fb6e1"
   end
 
+  deprecate! date: "2026-12-27", because: "is no longer in Homebrew; use go install or a release archive"
+
   depends_on "go" => :build
 
   def install
