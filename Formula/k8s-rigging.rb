@@ -9,8 +9,6 @@ class K8sRigging < Formula
   sha256 "e6fe2923f755054cddf4b8622b2d865aae3e7e63a91dbc6ea94f9700aa11f1ae"
   license "Apache-2.0"
 
-  deprecate! date: "2026-12-27", because: "is no longer distributed through Homebrew; install it with go install or a release archive"
-
   bottle do
     root_url "https://ghcr.io/v2/blairham/k8s-rigging"
     sha256 cellar: :any_skip_relocation, arm64_monterey: "ec0ae346ae73e27e395b2897a654774ebf9e49472be925103f02a20e4bd20cb5"
@@ -18,6 +16,8 @@ class K8sRigging < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:    "bdaf6f3c35c7d8e694ec3b80af6c6b8c8164c414acf93b96eb74f8ed01336608"
     sha256 cellar: :any_skip_relocation, x86_64_linux:   "e49f41bea1167e59e055b1abbe42d5a89431ea7f82d9abe29c23d7cbd70fb6e1"
   end
+
+  deprecate! date: "2026-12-27", because: "is no longer in Homebrew; use go install or a release archive"
 
   depends_on "go" => :build
 
