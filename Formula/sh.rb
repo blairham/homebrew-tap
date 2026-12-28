@@ -5,16 +5,16 @@
 class Sh < Formula
   desc "A shell parser, interpreter and formatter in Go, with bash, zsh, ksh, dash and ash dialects"
   homepage "https://github.com/blairham/sh"
-  url "https://github.com/blairham/sh/releases/download/v0.0.43/sh-0.0.43.tar.gz"
-  sha256 "22f8f3da1eb258702b0300f53b342a7fd3b0b935356dc0d31a401bebf248aeed"
+  url "https://github.com/blairham/sh/releases/download/v0.1.0/sh-0.1.0.tar.gz"
+  sha256 "e70100f994e768dcf8f9d734034c1367dbe283432a8a0a00f929bb6254deac54"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/blairham/sh"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "5ef4cfb10129a181b75276f3e34e741a100be44e31bf3d0db5aea558bb81974c"
-    sha256 cellar: :any_skip_relocation, monterey:       "f7b78a93c549157dd3bd972588d22786ceedb883da6f9944a1b1af08489e72a6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "8ab9daf86e2d12779ee56e4e607da961d741289e0acf4616680f0e894f1d6617"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "346cf14d88a02b1b8b123589bf1d1e7d8c94f8d5064421290f72fccb6a933b89"
+    sha256 cellar: :any_skip_relocation, arm64_monterey: "62b7288d344c347cdfc372b29a6d02df127c4a5d86c277abcafbdea89304de54"
+    sha256 cellar: :any_skip_relocation, monterey:       "245aa64d2625883cae350fa172cd0e51dabf2980e805e5b53247a044225808eb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "2fccfb07a4caa7ca1b1f811548d8548e5a4f288c28e5704fbd55d4655c2e75de"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "4c1f19ad366a491e5b9541800d739a09e2f08a6e9de43c8f1d16a4da45424ad4"
   end
 
   depends_on "go" => :build
@@ -22,31 +22,31 @@ class Sh < Formula
   conflicts_with "shfmt"
 
   def install
-    ldflags = "-X main.version=0.0.43"
+    ldflags = "-X main.version=0.1.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:, output: libexec/"sh"), "./cmd/sh"
     end
-    ldflags = "-X main.version=0.0.43"
+    ldflags = "-X main.version=0.1.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:, output: libexec/"zsh"), "./cmd/zsh"
     end
-    ldflags = "-X main.version=0.0.43"
+    ldflags = "-X main.version=0.1.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:, output: libexec/"ksh"), "./cmd/ksh"
     end
-    ldflags = "-X main.version=0.0.43"
+    ldflags = "-X main.version=0.1.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:, output: libexec/"dash"), "./cmd/dash"
     end
-    ldflags = "-X main.version=0.0.43"
-    with_env(CGO_ENABLED: "0") do
-      system "go", "build", *std_go_args(ldflags:, output: libexec/"bash"), "./cmd/bash"
-    end
-    ldflags = "-X main.version=0.0.43"
+    ldflags = "-X main.version=0.1.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:, output: libexec/"ash"), "./cmd/ash"
     end
-    ldflags = "-X main.version=0.0.43"
+    ldflags = "-X main.version=0.1.0"
+    with_env(CGO_ENABLED: "0") do
+      system "go", "build", *std_go_args(ldflags:, output: libexec/"bash"), "./cmd/bash"
+    end
+    ldflags = "-X main.version=0.1.0"
     with_env(CGO_ENABLED: "0") do
       system "go", "build", *std_go_args(ldflags:, output: bin/"shfmt"), "./cmd/shfmt"
     end
